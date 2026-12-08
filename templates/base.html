@@ -17,14 +17,30 @@
         <ul class="navbar-nav me-auto">
           <li class="nav-item"><a class="nav-link" href="/">Home</a></li>
         </ul>
-        <span class="navbar-text">
-          {% if user.is_authenticated %}{{ user.username }}{% else %}Not logged in{% endif %}
-        </span>
+        <ul class="navbar-nav">
+          {% if user.is_authenticated %}
+            <li class="nav-item"><span class="navbar-text me-3">{{ user.username }}</span></li>
+            <li class="nav-item">
+              <form method="post" action="{% url 'logout' %}">
+                {% csrf_token %}
+                <button type="submit" class="btn btn-outline-light btn-sm">Log out</button>
+              </form>
+            </li>
+          {% else %}
+            <li class="nav-item"><a class="nav-link" href="{% url 'login' %}">Log in</a></li>
+            <li class="nav-item"><a class="nav-link" href="{% url 'register' %}">Register</a></li>
+          {% endif %}
+        </ul>
       </div>
     </div>
   </nav>
 
   <main class="container py-4">
+    {% if messages %}
+      {% for message in messages %}
+        <div class="alert alert-success">{{ message }}</div>
+      {% endfor %}
+    {% endif %}
     {% block content %}{% endblock %}
   </main>
 
