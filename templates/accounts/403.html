@@ -1,0 +1,9 @@
+{% extends "base.html" %}
+{% block title %}Access denied | Digital Library{% endblock %}
+{% block content %}
+<div class="text-center py-5">
+  <h2>Access denied</h2>
+  <p>You do not have permission to view this page.</p>
+  <a href="{% url 'home' %}" class="btn btn-primary">Back to home</a>
+</div>
+{% endblock %}
